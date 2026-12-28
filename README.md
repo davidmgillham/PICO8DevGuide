@@ -119,11 +119,13 @@ Press **↓** to return to course select. Choose a course with **←** or **→*
 
 ### [Comet Patrol](games/CometPatrol.p8)
 
-Press **Z** or **X** to start and hold either button to fire. Move with **←** and **→** to dodge enemy shots and diving ships. Clear the wave to advance. You have three lives, and a diving enemy is worth triple points.
+Pick your ship with **←** and **→**. Kestrel fires twin blasts, Wasp sprays a fan of shots and Titan punches through enemies lined up in a row. Press **Z** or **X** to launch and hold either button to fire.
 
-| Ready for launch | Wave 1 |
-| --- | --- |
-| ![Comet Patrol title screen with the controls](images/comet_patrol_title.png) | ![The ship firing at a wave of enemies as one dives toward it](images/comet_patrol.png) |
+| Kestrel in the hangar | Wasp in the first wave | Titan vs. Eclipse |
+| --- | --- | --- |
+| ![Kestrel selected on the Comet Patrol title screen](images/comet_patrol_title.png) | ![Wasp firing towards a falling green power-up](images/comet_patrol.png) | ![Titan dodging a fan of red shots from the final boss](images/comet_patrol_eclipse.png) |
+
+Steer left and right to dodge shots and catch falling power-ups. When the **Nova** meter fills, press **↓** to clear incoming fire. A boss guards every fourth wave. Beat one to unlock the next sector, then use **↑** in the hangar to choose where to start. Can you survive all 12 waves?
 
 ### [Glowwing](games/glowwing.p8)
 
