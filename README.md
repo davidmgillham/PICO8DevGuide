@@ -1,229 +1,126 @@
-# Make a game for your Anbernic RG CubeXX
+# Anbernic RG CubeXX PICO-8 Developer Guide
 
-Your robot has a tiny problem. Its wheels are stuck on full speed and somebody dropped a bunch of live wires on the track. You get one button. How far can you get?
+By the end of your first session, you’ll have a game you designed running on your CubeXX. Start on Windows, where you can try a new idea in seconds. Once it feels good, take it to the handheld and see how it plays with your thumbs.
 
-You'll build **Bolt Hop** from an empty screen on Windows, then play it on your CubeXX. If you've used Scratch, you already know the tricks that make this work. You can even ask Claude to help you try out a ridiculous jump and see if it makes the game more fun.
+[Install PICO-8](#1-install-pico-8-on-windows) · [Set up Claude](#2-set-up-a-game-project-in-claude) · [Build your first game](#3-build-and-test-your-first-game) · [Play on the CubeXX](#4-get-your-game-onto-the-cubexx) · [Starter games](#5-three-games-to-try) · [Resources](#6-find-games-and-learn-more)
 
-[Build Bolt Hop](#build-bolt-hop) · [Work with Claude](#work-with-claude) · [Play on the CubeXX](#play-on-the-cubexx) · [Draw and make sounds](#draw-and-make-sounds) · [Try Gap Garden](#try-gap-garden) · [Back up your games](#back-up-your-games) · [Fix a snag](#fix-a-snag)
+## 1. Install PICO-8 on Windows
 
-## Build Bolt Hop
+1. Open the email your family forwarded with the **itch.io purchase link** for PICO-8. Follow the link and download the **Windows installer** (`setup.exe`). If the email has gone missing, use [itch.io purchase recovery](https://itch.io/docs/buying/already-bought).
+2. Run the installer and launch **PICO-8** from the Windows Start menu. You should see a blinking cursor. Press **Alt+Enter** to switch between a window and fullscreen.
+3. Type `folder` and press **Enter**. Explorer opens the place where PICO-8 looks for games. Inside it, create a folder called **mygames**. Inside **mygames**, create **colorflip**. Leave Explorer open.
 
-### Get a blank cartridge
+A PICO-8 game lives in a **cartridge**, or **cart** for short. A single `.p8` file can hold the code, artwork, sounds and music. That’s the file you’ll copy to the CubeXX.
 
-1. Ask your family for the PICO-8 purchase link from itch.io. Download the Windows installer, run it and open PICO-8 from Start. If the link has gone missing, try [itch.io purchase recovery](https://itch.io/docs/buying/already-bought).
-2. At the blinking cursor, type `folder` and press Enter. Explorer opens the place where PICO-8 keeps your games. Make a folder there called **mygames**.
-3. Back in a fresh PICO-8 session, type these commands, pressing Enter after each one.
+## 2. Set up a game project in Claude
 
-```text
-cd mygames
-save bolt_hop
-```
+You’re the designer. You decide what the player can do, what counts as a win and whether a change makes the game more fun. Claude can write the Lua and edit the cart on your PC.
 
-You've just made `bolt_hop.p8`. That's a **cart**, short for cartridge. One file holds the code, pictures and sounds for a whole game. You can open a text cart in a text editor and read it.
+Claude is for ages 18 and up. Have an adult operate the app and review changes with you. You can talk through the ideas together and take over the controls for every playtest. [Anthropic’s age guidance](https://www.anthropic.com/transparency/voluntary-commitments)
 
-Press **Esc** to switch to the editors. Pick the code tab. Type the code below into the empty editor. You can also copy the whole block and paste it with **Ctrl+V**. The lines starting with `--` are notes for humans.
+1. Have the adult install [Claude Desktop for Windows](https://code.claude.com/docs/en/desktop-quickstart) and sign in with a plan that includes **Claude Code**.
+2. Open the **Code** tab, choose **Local** and select **Open folder**. Pick the empty **colorflip** folder you just made. Local access lets Claude edit files on this PC. Claude needs an internet connection to work.
+3. Start a new conversation in that folder. Give each new game its own folder inside **mygames** so it’s easy to find the right cart later.
 
-```lua
--- bolt hop
-function _init()
- y=96
- vy=0
- spark=128
- score=0
- crashed=false
-end
+Keep the Claude window and PICO-8 side by side. You’ll spend a lot of time going back and forth between them.
 
-function _update()
- if crashed then
-  if btnp(4) then _init() end
-  return
- end
+## 3. Build and test your first game
 
- -- jump from the floor
- if btnp(4) and y==96 then
-  vy=-4.5
- end
- vy=vy+0.5
- y=min(96,y+vy)
- if y==96 then vy=0 end
+### Make Color Flip
 
- -- slide the spark past the robot
- spark=spark-2
- if spark+7<20 then
-  score=score+1
-  spark=128
- end
+Imagine a stream of blue and orange stars falling toward a little catcher. Tap one button to change the catcher’s colour. If the next star matches, you score. If you get it wrong, the round ends.
 
- -- did the two boxes touch?
- if spark<=27 and spark+7>=20 and y>88 then
-  crashed=true
- end
-end
+Try this prompt with the adult at the keyboard. Feel free to swap the stars for falling pizzas or tiny aliens.
 
-function _draw()
- cls(1)
- rectfill(0,104,127,127,5)
- line(0,104,127,104,6)
+> Create a playable PICO-8 game called Color Flip in this folder. Save it as colorflip.p8. Draw a catcher at the bottom of the screen and drop one star at a time down the middle. Each star is blue or orange. Press Z to switch the catcher between those colours. Start with a blue catcher and a blue star. Give me a point for each match and end the round on a mismatch. Show the score and let me restart with Z. Use simple shapes and give me about two seconds to react. Tell me how to test it.
 
- -- robot
- rectfill(20,y,27,y+7,12)
- rectfill(24,y+2,26,y+3,7)
- pset(25,y+2,0)
+Check that Claude created **colorflip.p8** in the folder. If you see a long answer full of code, ask Claude to save it as a complete PICO-8 cart in the open project folder.
 
- -- electric spark
- rectfill(spark,96,spark+7,103,8)
- line(spark+5,96,spark+2,100,10)
- line(spark+2,100,spark+5,100,10)
- line(spark+5,100,spark+2,103,10)
+### Play it on Windows
 
- print("cleared "..score,4,4,7)
- if crashed then
-  print("zzap! z to retry",32,50,10)
- end
-end
-```
-
-Press **Ctrl+S** to save, then **Ctrl+R** to run. Let the first spark hit you. Now tap **Z** to restart. Tap Z again when the spark is about a robot's width away. Can you get to five?
-
-### Take the robot apart
-
-| In Scratch | In Bolt Hop |
-| --- | --- |
-| When green flag clicked | `_init()` sets up a fresh run. We also call it when you retry. |
-| Forever | PICO-8 calls `_update()` 30 times a second. Each time, the spark moves two pixels left. |
-| If key pressed | `btnp(4)` checks for a press of the first action button, Z on Windows. |
-| Change a variable by 1 | `score=score+1` counts a spark once its right edge passes the robot. |
-| Show a sprite | `_draw()` paints a fresh picture. `cls(1)` wipes the screen dark blue first. |
-
-The screen is 128 pixels wide and 128 pixels tall. The top left is **(0, 0)**. Here's a sneaky difference from Scratch. Bigger `y` means **lower** on the screen. That's why the robot jumps with a negative speed.
-
-Try tracing the first two moments of a jump. The button sets `vy` to −4.5. Gravity adds 0.5, so the robot moves up 4 pixels, from 96 to 92. Next time it moves up 3.5 pixels. Eventually gravity turns it around. The `min` line stops it sinking through the floor.
-
-**Your first hack.** Press Esc to stop, then Esc again to edit. Change `vy=-4.5` to `vy=-6`. Save and run. Try jumping at the same spot. Can you jump earlier now? Try `-3` too. Pick your favourite and save it.
-
-## Work with Claude
-
-You get to be the game designer. Try describing a change out loud before anybody types. “I want the sparks to come in pairs, with just enough room for a tiny landing between them.” That's already a pretty good brief.
-
-Claude is for people aged 18 and up. Ask an adult to operate it with you. You can dictate the requests below, choose the changes and do the playtesting. [Anthropic’s age rules](https://www.anthropic.com/transparency/voluntary-commitments)
-
-### Give Claude a workbench
-
-1. Save your game. At the PICO-8 prompt, type `folder` to find **mygames** again. Copy `bolt_hop.p8` somewhere safe before your first experiment.
-2. In the [Claude desktop app](https://code.claude.com/docs/en/desktop-quickstart), the adult signs in with a plan that includes Claude Code, opens **Code**, chooses **Local** and selects the **mygames** folder. Local means Claude can work with files on this PC. The conversation needs internet access.
-3. Start with a question. Ask the adult to show you the answer alongside the actual code.
-
-> Read bolt_hop.p8. I'm learning Lua after Scratch. Show me the three checks that decide if I hit a spark. Walk me through a jump where the robot just clears it. Leave the file alone for now.
-
-### Try a change together
-
-Pick a number. How many sparks should you clear before the track speeds up?
-
-> Edit only bolt_hop.p8. After three sparks, make the track move three pixels per update instead of two. Keep the jump the same. Show me the changed lines and explain how to check that a retry brings the speed back down.
-
-Look at the change together. Once the adult accepts it and Claude saves the file, return to the PICO-8 prompt in **mygames** and type:
+Drag **colorflip.p8** from Explorer into the PICO-8 window and press **Ctrl+R**. You can also start from the blinking cursor. Type each line and press Enter after it.
 
 ```text
-load bolt_hop
+cd /mygames/colorflip
+load colorflip
 run
 ```
 
-**Always reload after Claude edits a cart.** PICO-8 still has the old version in memory. Saving that version first can wipe out the new work.
+Try three quick tests.
 
-Play until the score reaches three. Does the very next spark feel faster? Crash on purpose and try again. If you can barely tell the difference, ask for four pixels and test again.
+- Let the first blue star fall. Did you score a point without pressing anything?
+- Tap **Z** once. Does the catcher switch colour once? Try holding the button down.
+- Miss a star on purpose. Can you restart with **Z** and get back to zero?
 
-### When the robot does something weird
+### Change one thing, then play again
 
-Tell Claude what you did, what you expected and what actually happened. If PICO-8 shows an error, include the exact message and line number. Here's a request you can adapt.
+A two-second drop might feel slow once you’ve got the hang of it. Try asking for a little more pressure.
 
-> I cleared three sparks, crashed and pressed Z. I expected the first spark to slow down, but it stayed fast. Trace what happens on retry. Show me the smallest fix and wait for my go-ahead before editing.
+> Edit colorflip.p8 so the stars fall a little faster after every five points. Give me a moment to see the next colour before the star starts falling. Keep the first five stars at the original speed.
 
-If you're using Claude in a browser, the adult can paste the relevant functions into the chat and ask for a replacement function. In the PICO-8 editor, select the old function from `function` through its closing `end` and paste over it. Save and run.
+After Claude saves the change, press **Esc** to stop the game. At the prompt, type `load colorflip` and then `run`. **Reload after each Claude edit** so you’re testing the latest file. If you’ve made changes in the PICO-8 editor, save them with **Ctrl+S** before asking Claude to edit.
 
-## Play on the CubeXX
+If something goes wrong, tell Claude what you did and what you saw. For example:
 
-Your **128 GB development card** already has KNULLI and PICO-8. Use it in **TF1/INT**. Keep the original 64 GB card in its case.
+> I held Z and the catcher kept switching colours. I wanted it to switch once per press. Please fix that in colorflip.p8 and give me a quick test.
 
-### First trip by card reader
+If PICO-8 shows an error, include the exact message and line number. If you liked the old version better, ask Claude to undo the last change.
 
-1. On the CubeXX, choose **Start → Quit → Shutdown System**. Wait for it to switch off. Move the 128 GB card from TF1 to the USB reader on your PC.
-2. Open **File Explorer → This PC → SHARE → roms → pico8**. If Windows offers to format anything, click **Cancel**. The small BATOCERA drive holds the system.
-3. Copy `bolt_hop.p8` from **mygames** into **pico8**. Eject the card in Explorer, put it back in TF1 and switch on.
-4. Choose **Start → Game Settings → Update Gamelists**, then open **PICO-8 → bolt_hop**. Try the action buttons to find jump. The same button restarts after a crash.
+**One more experiment.** Ask for a different shape for each colour. Can someone play the game just by watching the shapes?
 
-Hand it to someone without explaining the controls. Watch their first jump. Did they tap too early or too late? That gives you a clue about what to tweak.
+## 4. Get your game onto the CubeXX
 
-### Next trip by Wi-Fi
+Your **128 GB development card** already has KNULLI and PICO-8. It goes in **TF1/INT**. Keep the original 64 GB card in its case while you work on games.
 
-Leave the card in the handheld. Keep both devices awake on the same home network.
+### Copy by SD card
 
-1. On the CubeXX, open **Start → Network Settings**, join your Wi-Fi and note the IP address.
-2. Enable **SAMBA** under **Start → System Settings → Services**.
-3. Paste this into the Windows Explorer address bar and press Enter.
+1. On the CubeXX, press **Start → Quit → Shutdown System**. Wait for it to power off, then move the 128 GB card from TF1 to the USB card reader on your PC.
+2. Open **File Explorer → This PC → SHARE → roms → pico8**. If Windows asks to format a drive, click **Cancel**. The small **BATOCERA** drive holds the operating system.
+3. Copy **colorflip.p8** from your project folder into **pico8**. You can copy the three starter carts from this guide’s **games** folder at the same time.
+4. Eject the card in Explorer, put it back in TF1 and switch on the CubeXX.
+
+### Copy over Wi-Fi
+
+This is handy when you’re trying five different star speeds in an afternoon. Leave the card in the CubeXX and keep both devices on the same home network.
+
+1. On the CubeXX, open **Start → Network Settings**, join your Wi-Fi and note the handheld’s IP address.
+2. Open **Start → System Settings → Services** and turn on **SAMBA**.
+3. Paste this address into the Windows Explorer address bar and press Enter.
 
 ```text
 \\KNULLI\share\roms\pico8
 ```
 
-If the name fails, replace `KNULLI` with the IP address from the handheld. If Windows asks for a login, try **root** with the password shown under **System Settings → Security**. You can always use the card reader. [KNULLI network guide](https://knulli.org/play/add-games/network-transfer/)
+If that fails, replace `KNULLI` with the IP address on the handheld. If Windows asks for a login, try **root** and the password shown under **System Settings → Security**. You can also use the card reader. [KNULLI network transfer guide](https://knulli.org/play/add-games/network-transfer/)
 
-Pin the folder to **Quick access**. Exit the game on the CubeXX first, then copy your new cart over the old one and launch it again. For a new filename, update the game lists first. Keep editing the copy in **mygames**.
+Exit the game on the CubeXX before copying a new version over the old one. Pin the folder to **Quick access** so you can find it next time.
 
-## Draw and make sounds
+### Launch and play
 
-**Give the robot a face.** In the sprite editor, choose sprite **1**. Draw an 8 × 8 robot. Try a big eye on the right and two little wheels. In `_draw()`, replace the three lines under `-- robot` with:
+1. For a new cart, choose **Start → Game Settings → Update Gamelists**.
+2. Open **PICO-8** in the game list and select **colorflip**. Try the two action buttons to find the one that switches colour.
+3. To return to KNULLI from native PICO-8, use **Start → Options → Shutdown**. After replacing a cart with the same filename, launch it again to try the update.
 
-```lua
-spr(1,20,y)
-```
+If a game is missing, check that the file is directly inside **roms/pico8** and ends in `.p8` or `.p8.png`. In Explorer, turn on **File name extensions** to spot an accidental `.txt` ending. If a game behaves differently on the handheld, check **Select → Advanced System Options → Emulator** in the PICO-8 game list and choose the official Lexaloffle PICO-8 engine.
 
-Save and run. Can you still see its feet against the track? Try a brighter colour if they disappear.
+## 5. Three games to try
 
-**Make a jump sound.** In the SFX editor, pick slot **0**. Draw two short notes, one low and one high. Press Space to hear them. In the jump block, add `sfx(0)` just below the line that sets the jump speed. Try pressing Z in midair. You should only hear the sound when you actually jump.
+Open a cart below and choose **Download raw file** on GitHub. If you already have the project on your PC, look in **games**. Drag a cart into PICO-8 and press **Ctrl+R**, or copy it to the CubeXX using either method above.
 
-**Make the track feel alive.** Try this with Claude after saving your artwork.
+| [Glowwing](games/glowwing.p8) | [Bolt Hop](games/bolt_hop.p8) | [Gap Garden](games/gap_garden.p8) |
+| --- | --- | --- |
+| ![A moth flying between tree trunks](images/glowwing.png) | ![A blue runner jumping over a spark](images/bolt_hop.png) | ![The seed carrier standing on a bridge](images/gap_garden.png) |
+| Tap **Z** or **X** to flap. Coast down between taps and squeeze through the tree trunks. | Tap **Z** to jump over each spark. How many can you clear in a row? | Move with **←** and **→**. Press **X** near the edge to grow a bridge and **Z** to jump. Carry the seed to the green shoots. |
 
-> Keep my sprites and sounds. Draw a row of little dashed lines on the floor that slide left at the same speed as the sparks. Freeze them when I crash. Explain how you make the dashes wrap around the screen.
+Want to remix one? Make a copy in its own project folder and ask Claude to help. Try a wider gap in Glowwing, a double jump in Bolt Hop or a bridge that disappears after three seconds in Gap Garden.
 
-## Fly through the forest in Glowwing
+## 6. Find games and learn more
 
-![Glowwing gameplay showing a yellow moth flying toward a gap between two tree trunks with one point scored](images/glowwing.png)
+- **Play on the CubeXX.** Connect to Wi-Fi and open **PICO-8 → Splore**. Try a game with just one button. How does it teach you what to do?
+- **Find more carts.** Browse the [PICO-8 community](https://www.lexaloffle.com/bbs/?cat=7) and [PICO-8 games on itch.io](https://itch.io/games/tag-pico-8). A downloadable `.p8.png` cart looks like a picture but contains the game. Keep the original file intact.
+- **Learn a trick.** The [Nerdy Teachers illustrated guide](https://nerdyteachers.com/PICO-8/Guide/) is great for sprites, colours and sounds. The [PICO-8 manual](https://www.lexaloffle.com/dl/docs/pico-8_manual.html) covers the editors, commands and shortcuts.
+- **Check the handheld setup.** See the [KNULLI PICO-8 guide](https://knulli.org/systems/pico-8/) for emulator settings and game folders.
 
-How many gaps can a little moth squeeze through? On Windows, open PICO-8, drag [Glowwing](games/glowwing.p8) from the project's **games** folder into the window and press **Ctrl+R**.
+### Optional cloud backup
 
-Tap **Z** or **X** to flap. Let go to drift down. Each gap you clear earns a point. Tap again after a crash to retry. Your best score lasts until you quit the cart.
-
-Try two short taps in a row. How much higher do you get? Find `vy=-2.65` in `flap()` and try `-2.3` for a gentler bounce. Save a copy with `save moth_lab` before experimenting.
-
-## Try Gap Garden
-
-Here's a different kind of jump. In [Gap Garden](games/gap_garden.p8), you're carrying a seed across a hole in the ground. Copy the cart into **mygames**, then type `load gap_garden` and `run` at the prompt. On GitHub, use **Download raw file** to get the cart.
-
-Move with the arrow keys. **Z** jumps. **X** grows a bridge near the edge. Get to the green shoots on the right.
-
-![Gap Garden showing the starting ledge, the gap and the goal](images/gap-garden-level.png)
-
-Try a leap without the bridge. Now look at `floor_at(px)`. What happens when `bridge` becomes true? Ask Claude to help you make the bridge disappear two seconds after you plant it. How could you warn the player before it vanishes?
-
-## Back up your games
-
-For a quick checkpoint, load your game and type `save bolt_lab` at the prompt. Now you can experiment in **bolt_lab** and come back to **bolt_hop** later.
-
-For an optional cloud copy, a family member can use [GitHub Desktop](https://docs.github.com/en/desktop/overview/getting-started-with-github-desktop) with a private family repository.
-
-1. Create a repository in GitHub Desktop and choose **Publish repository** with **Keep this code private** selected.
-2. Copy your tested `.p8` files from **mygames** into that repository folder. Leave purchase links and installers out.
-3. Review the files in **Changes**, write a note like “Robot has wheels” and click **Commit to main**. That saves a checkpoint on the PC.
-4. Click **Push origin** to send it to GitHub. Check that the cart appears on the repository page. Repeat the copy, commit and push whenever you want another cloud backup.
-
-## Fix a snag
-
-| What happened? | Try this |
-| --- | --- |
-| PICO-8 can't find my game | Type `folder` and check where you are. From the carts folder, type `cd mygames` before loading. |
-| The handheld can't find it | Check **SHARE → roms → pico8**. Turn on file name extensions in Explorer and look for an extra `.txt`. Update game lists. |
-| I'm still playing the old version | Exit the cart, copy the saved file again and relaunch. Try adding a little version number to the score label. |
-| My edits disappeared | Check the folder and reload after external edits. Try `folder backups` at the PICO-8 prompt to look for an earlier copy. |
-| It plays differently on the CubeXX | In the PICO-8 game list, check **Select → Advanced System Options → Emulator** for the official Lexaloffle engine. [KNULLI PICO-8 guide](https://knulli.org/systems/pico-8/) |
-
-For more tricks, try the [illustrated Nerdy Teachers guide](https://nerdyteachers.com/PICO-8/Guide/) or the [PICO-8 manual](https://www.lexaloffle.com/dl/docs/pico-8_manual.html). On the CubeXX, try **PICO-8 → Splore** with Wi-Fi on. Find a game with a jump you love. How does it tell you when to press the button?
+A family member can use [GitHub Desktop](https://docs.github.com/en/desktop/overview/getting-started-with-github-desktop) to keep a private copy of your games online. Create a private repository, copy your tested carts into it, then choose **Commit to main** and **Push origin**. A commit saves a checkpoint on the PC. Pushing sends it to GitHub. Repeat those steps when you want to back up a new version.
