@@ -2,7 +2,7 @@
 
 By the end of your first session, you’ll have a game you designed running on your CubeXX. Start on Windows, where you can try a new idea in seconds. Once it feels good, take it to the handheld and see how it plays with your thumbs.
 
-[Install PICO-8](#1-install-pico-8-on-windows) · [Set up Claude](#2-set-up-a-game-project-in-claude) · [Build your first game](#3-build-and-test-your-first-game) · [Play on the CubeXX](#4-get-your-game-onto-the-cubexx) · [Starter games](#5-three-games-to-try) · [Resources](#6-find-games-and-learn-more)
+[Install PICO-8](#1-install-pico-8-on-windows) · [Set up Wi-Fi](#2-connect-the-cubexx-to-wi-fi) · [Play emulator games](#3-launch-and-exit-emulator-games) · [Set up Claude](#4-set-up-a-game-project-in-claude) · [Build your first game](#5-build-and-test-your-first-game) · [Transfer your game](#6-get-your-game-onto-the-cubexx) · [Starter games](#7-three-games-to-try) · [Resources](#8-find-games-and-learn-more)
 
 ## 1. Install PICO-8 on Windows
 
@@ -12,7 +12,26 @@ By the end of your first session, you’ll have a game you designed running on y
 
 A PICO-8 game lives in a **cartridge**, or **cart** for short. A single `.p8` file can hold the code, artwork, sounds and music. That’s the file you’ll copy to the CubeXX.
 
-## 2. Set up a game project in Claude
+## 2. Connect the CubeXX to Wi-Fi
+
+Your **128 GB development card** already has KNULLI and PICO-8. With the CubeXX powered off, make sure that card is in **TF1/INT**, then switch it on.
+
+1. From the KNULLI home screen, press **Start** and open **Network Settings**.
+2. Turn on **Enable Wi-Fi**. Under **Wi-Fi SSID**, pick the same home network your PC uses.
+3. Enter your Wi-Fi password under **Wi-Fi Key**, then back out of the menu to connect.
+4. Reopen **Start → Network Settings**. When you see an **IP address** like `192.168.1.42`, you’re connected. Make a note of yours for [copying games over Wi-Fi](#copy-over-wi-fi).
+
+## 3. Launch and exit emulator games
+
+Try a quick round of an NES or Game Boy game while you have the CubeXX handy.
+
+1. Use **←** and **→** on the D-pad to pick a system from the carousel. Press the button shown beside **Select** at the bottom of the screen to open its game list.
+2. Use **↑** and **↓** to highlight a game, then press the button shown beside **Launch**.
+3. To exit, **hold Menu and press Start**. Keep both buttons held together until you’re back at the KNULLI game list.
+
+Native PICO-8 has its own exit menu. From a running cart, press **Start → Options → Shutdown**. If you’re browsing Splore, highlight a game first.
+
+## 4. Set up a game project in Claude
 
 You’re the designer. You decide what the player can do, what counts as a win and whether a change makes the game more fun. Claude can write the Lua and edit the cart on your PC.
 
@@ -24,7 +43,7 @@ Claude is for ages 18 and up. Have an adult operate the app and review changes w
 
 Keep the Claude window and PICO-8 side by side. You’ll spend a lot of time going back and forth between them.
 
-## 3. Build and test your first game
+## 5. Build and test your first game
 
 ### Make Color Flip
 
@@ -68,9 +87,9 @@ If PICO-8 shows an error, include the exact message and line number. If you like
 
 **One more experiment.** Ask for a different shape for each colour. Can someone play the game just by watching the shapes?
 
-## 4. Get your game onto the CubeXX
+## 6. Get your game onto the CubeXX
 
-Your **128 GB development card** already has KNULLI and PICO-8. It goes in **TF1/INT**. Keep the original 64 GB card in its case while you work on games.
+Use the **128 GB development card** for both transfer methods. Keep the original 64 GB card in its case while you work on games.
 
 ### Copy by SD card
 
@@ -83,7 +102,7 @@ Your **128 GB development card** already has KNULLI and PICO-8. It goes in **TF1
 
 This is handy when you’re trying five different star speeds in an afternoon. Leave the card in the CubeXX and keep both devices on the same home network.
 
-1. On the CubeXX, open **Start → Network Settings**, join your Wi-Fi and note the handheld’s IP address.
+1. Check that the CubeXX is still connected to your PC’s network. If you’ve switched networks, repeat [step 2](#2-connect-the-cubexx-to-wi-fi) to get the new IP address.
 2. Open **Start → System Settings → Services** and turn on **SAMBA**.
 3. Paste this address into the Windows Explorer address bar and press Enter.
 
@@ -103,7 +122,7 @@ Exit the game on the CubeXX before copying a new version over the old one. Pin t
 
 If a game is missing, check that the file is directly inside **roms/pico8** and ends in `.p8` or `.p8.png`. In Explorer, turn on **File name extensions** to spot an accidental `.txt` ending. If a game behaves differently on the handheld, check **Select → Advanced System Options → Emulator** in the PICO-8 game list and choose the official Lexaloffle PICO-8 engine.
 
-## 5. Three games to try
+## 7. Three games to try
 
 Open a cart below and choose **Download raw file** on GitHub. If you already have the project on your PC, look in **games**. Drag a cart into PICO-8 and press **Ctrl+R**, or copy it to the CubeXX using either method above.
 
@@ -135,7 +154,7 @@ Tap **Z** or **X** to flap and let go to drift down. Each gap you clear between 
 
 Want to remix one? Make a copy in its own project folder and ask Claude to help. Try a bonus life after every three waves in Comet Patrol or a wider gap in Glowwing.
 
-## 6. Find games and learn more
+## 8. Find games and learn more
 
 - **Play on the CubeXX.** Connect to Wi-Fi and open **PICO-8 → Splore**. Try a game with just one button. How does it teach you what to do?
 - **Find more carts.** Browse the [PICO-8 community](https://www.lexaloffle.com/bbs/?cat=7) and [PICO-8 games on itch.io](https://itch.io/games/tag-pico-8). A downloadable `.p8.png` cart looks like a picture but contains the game. Keep the original file intact.
