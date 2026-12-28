@@ -185,6 +185,16 @@ Save and run. Can you still see its feet against the track? Try a brighter colou
 
 > Keep my sprites and sounds. Draw a row of little dashed lines on the floor that slide left at the same speed as the sparks. Freeze them when I crash. Explain how you make the dashes wrap around the screen.
 
+## Fly through the forest in Glowwing
+
+![Glowwing gameplay showing a yellow moth flying toward a gap between two tree trunks with one point scored](images/glowwing.png)
+
+How many gaps can a little moth squeeze through? On Windows, double-click **Play Glowwing.cmd** in the project folder to open [Glowwing](games/glowwing.p8) in PICO-8. You can also drag the cart into an open PICO-8 window and press **Ctrl+R**.
+
+Tap **Z** or **X** to flap. Let go to drift down. Each gap you clear earns a point. Tap again after a crash to retry. Your best score lasts until you quit the cart.
+
+Try two short taps in a row. How much higher do you get? Find `vy=-2.65` in `flap()` and try `-2.3` for a gentler bounce. Save a copy with `save moth_lab` before experimenting.
+
 ## Try Gap Garden
 
 Here's a different kind of jump. In [Gap Garden](games/gap_garden.p8), you're carrying a seed across a hole in the ground. Copy the cart into **mygames**, then type `load gap_garden` and `run` at the prompt. On GitHub, use **Download raw file** to get the cart.
