@@ -189,7 +189,7 @@ Save and run. Can you still see its feet against the track? Try a brighter colou
 
 ![Glowwing gameplay showing a yellow moth flying toward a gap between two tree trunks with one point scored](images/glowwing.png)
 
-How many gaps can a little moth squeeze through? On Windows, double-click **Play Glowwing.cmd** in the project folder to open [Glowwing](games/glowwing.p8) in PICO-8. You can also drag the cart into an open PICO-8 window and press **Ctrl+R**.
+How many gaps can a little moth squeeze through? On Windows, open PICO-8, drag [Glowwing](games/glowwing.p8) from the project's **games** folder into the window and press **Ctrl+R**.
 
 Tap **Z** or **X** to flap. Let go to drift down. Each gap you clear earns a point. Tap again after a crash to retry. Your best score lasts until you quit the cart.
 
