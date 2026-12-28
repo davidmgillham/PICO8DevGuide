@@ -2,7 +2,7 @@
 
 By the end of your first session, you’ll have a game you designed running on your CubeXX. Start on Windows, where you can try a new idea in seconds. Once it feels good, take it to the handheld and see how it plays with your thumbs.
 
-[Install PICO-8](#1-install-pico-8-on-windows) · [Set up Claude](#2-set-up-a-game-project-in-claude) · [Build your first game](#3-build-and-test-your-first-game) · [Play on the CubeXX](#4-get-your-game-onto-the-cubexx) · [Starter games](#5-three-games-to-try) · [Resources](#6-find-games-and-learn-more)
+[Install PICO-8](#1-install-pico-8-on-windows) · [Set up Claude](#2-set-up-a-game-project-in-claude) · [Build your first game](#3-build-and-test-your-first-game) · [Play on the CubeXX](#4-get-your-game-onto-the-cubexx) · [Starter games](#5-two-games-to-try) · [Resources](#6-find-games-and-learn-more)
 
 ## 1. Install PICO-8 on Windows
 
@@ -76,7 +76,7 @@ Your **128 GB development card** already has KNULLI and PICO-8. It goes in **TF1
 
 1. On the CubeXX, press **Start → Quit → Shutdown System**. Wait for it to power off, then move the 128 GB card from TF1 to the USB card reader on your PC.
 2. Open **File Explorer → This PC → SHARE → roms → pico8**. If Windows asks to format a drive, click **Cancel**. The small **BATOCERA** drive holds the operating system.
-3. Copy **colorflip.p8** from your project folder into **pico8**. You can copy the three starter carts from this guide’s **games** folder at the same time.
+3. Copy **colorflip.p8** from your project folder into **pico8**. You can copy the two starter carts from this guide’s **games** folder at the same time.
 4. Eject the card in Explorer, put it back in TF1 and switch on the CubeXX.
 
 ### Copy over Wi-Fi
@@ -103,16 +103,25 @@ Exit the game on the CubeXX before copying a new version over the old one. Pin t
 
 If a game is missing, check that the file is directly inside **roms/pico8** and ends in `.p8` or `.p8.png`. In Explorer, turn on **File name extensions** to spot an accidental `.txt` ending. If a game behaves differently on the handheld, check **Select → Advanced System Options → Emulator** in the PICO-8 game list and choose the official Lexaloffle PICO-8 engine.
 
-## 5. Three games to try
+## 5. Two games to try
 
 Open a cart below and choose **Download raw file** on GitHub. If you already have the project on your PC, look in **games**. Drag a cart into PICO-8 and press **Ctrl+R**, or copy it to the CubeXX using either method above.
 
-| [Glowwing](games/glowwing.p8) | [Bolt Hop](games/bolt_hop.p8) | [Gap Garden](games/gap_garden.p8) |
-| --- | --- | --- |
-| ![A moth flying between tree trunks](images/glowwing.png) | ![A blue runner jumping over a spark](images/bolt_hop.png) | ![The seed carrier standing on a bridge](images/gap_garden.png) |
-| Tap **Z** or **X** to flap. Coast down between taps and squeeze through the tree trunks. | Tap **Z** to jump over each spark. How many can you clear in a row? | Move with **←** and **→**. Press **X** near the edge to grow a bridge and **Z** to jump. Carry the seed to the green shoots. |
+### [Comet Patrol](games/CometPatrol.p8)
 
-Want to remix one? Make a copy in its own project folder and ask Claude to help. Try a wider gap in Glowwing, a double jump in Bolt Hop or a bridge that disappears after three seconds in Gap Garden.
+Press **Z** or **X** to start and hold either button to fire. Move with **←** and **→** to dodge enemy shots and diving ships. Clear the wave to advance. You have three lives, and a diving enemy is worth triple points.
+
+| Ready for launch | Wave 1 |
+| --- | --- |
+| ![Comet Patrol title screen with the controls](images/comet_patrol_title.png) | ![The ship firing at a wave of enemies as one dives toward it](images/comet_patrol.png) |
+
+### [Glowwing](games/glowwing.p8)
+
+Tap **Z** or **X** to flap and let go to drift down. Each gap you clear between the tree trunks earns a point. Tap again after a crash to retry.
+
+![A yellow moth flying between tree trunks in Glowwing](images/glowwing.png)
+
+Want to remix one? Make a copy in its own project folder and ask Claude to help. Try a bonus life after every three waves in Comet Patrol or a wider gap in Glowwing.
 
 ## 6. Find games and learn more
 
